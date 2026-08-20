@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>ChatNet!</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="authScreen" class="screen">
+  <div class="auth-card">
+    <img id="authLogo" class="auth-logo" alt="ChatNet!">
+    <h1>ChatNet<span>!</span></h1>
+    <p class="sub">Chat with your actual friends.</p>
+    <div class="tabs"><button class="tab active" data-mode="login">Log In</button><button class="tab" data-mode="signup">Sign Up</button></div>
+    <form id="authForm">
+      <label>Email<input id="email" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+      <label id="usernameLabel" class="hidden">Username<input id="username" maxlength="24" autocomplete="username" placeholder="Your username"></label>
+      <label>Password<input id="password" type="password" minlength="6" required autocomplete="current-password" placeholder="••••••••"></label>
+      <button class="primary" type="submit" id="authSubmit">Log In</button>
+    </form>
+    <p id="authMessage" class="form-message"></p>
+    <small>Powered by secure email/password authentication.</small>
+  </div>
+</div>
+
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><img id="brandLogo" alt=""><div><h2>ChatNet<span>!</span></h2><small>Connect. Chat. Call.</small></div></div>
+    <div class="me-card"><div class="avatar me" id="meAvatar">P</div><div><b id="meName">You</b><span><i class="online"></i> Online</span></div><button id="logoutBtn" class="ghost" title="Log out">↪</button></div>
+    <button id="addBtn" class="primary add">＋ Add User</button>
+    <div class="label">FRIENDS</div>
+    <div id="friends" class="friends"></div>
+  </aside>
+
+  <main class="chat">
+    <header class="chat-head">
+      <div class="user"><div class="avatar" id="chatAvatar">C</div><div><b id="chatName">ChatNet Official!</b><span id="chatStatus">Official Chat</span></div></div>
+      <div><button id="callBtn" class="call" title="Voice call">☎</button><button id="infoBtn" class="ghost">ⓘ</button></div>
+    </header>
+    <section id="messages" class="messages"></section>
+    <div id="typing" class="typing"></div>
+    <form id="messageForm" class="composer"><input id="messageInput" maxlength="1000" autocomplete="off" placeholder="Message..."><button class="primary">Send</button></form>
+  </main>
+</div>
+
+<div id="addModal" class="modal hidden"><div class="modal-card"><button class="x" data-close="addModal">×</button><h3>Add a friend</h3><p>Enter their exact ChatNet username.</p><input id="searchUser" maxlength="24" placeholder="Username"><button id="findUser" class="primary">Find User</button><div id="userResult"></div></div></div>
+
+<div id="callModal" class="modal hidden"><div class="modal-card call-card"><div class="avatar huge" id="callAvatar">A</div><h3 id="callName">Friend</h3><p id="callText">Calling...</p><div class="waves"><i></i><i></i><i></i><i></i><i></i></div><div class="call-actions"><button id="muteBtn" class="round">🎙</button><button id="hangupBtn" class="round end">☎</button></div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+</body>
+</html>
